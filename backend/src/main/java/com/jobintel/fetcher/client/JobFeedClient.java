@@ -1,6 +1,6 @@
 package com.jobintel.fetcher.client;
 
-import com.jobintel.fetcher.messaging.RawJobMessage;
+import com.jobintel.shared.messaging.RawJobMessage;
 
 import java.time.Instant;
 import java.util.List;
@@ -11,6 +11,6 @@ public interface JobFeedClient {
 
     List<RawJobMessage> fetchJobs(Instant fetchedAt);
 
-}   
+}
 
 //Every job source will implement this.

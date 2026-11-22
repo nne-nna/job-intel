@@ -3,7 +3,7 @@ package com.jobintel.fetcher.service.impl;
 import com.jobintel.fetcher.client.JobFeedClient;
 import com.jobintel.fetcher.dto.FetchResult;
 import com.jobintel.fetcher.exception.SourceNotFoundException;
-import com.jobintel.fetcher.messaging.RawJobMessage;
+import com.jobintel.shared.messaging.RawJobMessage;
 import com.jobintel.fetcher.messaging.RawJobPublisher;
 import com.jobintel.fetcher.model.JobSource;
 import com.jobintel.fetcher.repository.JobSourceRepository;

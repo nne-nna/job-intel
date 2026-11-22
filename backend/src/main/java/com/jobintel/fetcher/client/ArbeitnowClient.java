@@ -1,7 +1,7 @@
 package com.jobintel.fetcher.client;
 
 import com.jobintel.fetcher.config.FetchProperties;
-import com.jobintel.fetcher.messaging.RawJobMessage;
+import com.jobintel.shared.messaging.RawJobMessage;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
