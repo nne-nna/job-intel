@@ -17,4 +17,12 @@ public class KafkaTopicConfig {
                 .build();
     }
 
+    @Bean
+    public NewTopic rawJobsDeadLettertopic(@Value("${jobintel.kafka.topics.raw-jobs}") String name){
+        return TopicBuilder.name(name + ".DLT")
+                .partitions(3)
+                .replicas(1)
+                .build();
+    }
+
 }
