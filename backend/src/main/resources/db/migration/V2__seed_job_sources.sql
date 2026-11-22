@@ -1,0 +1,1 @@
+INSERT INTO job_source (name) VALUES ('remoteok'), ('jobicy'), ('arbeitnow');

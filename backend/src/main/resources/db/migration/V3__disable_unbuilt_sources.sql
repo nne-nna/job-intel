@@ -1,0 +1,1 @@
+UPDATE job_source SET enabled = FALSE WHERE name IN ('remoteok', 'jobicy');

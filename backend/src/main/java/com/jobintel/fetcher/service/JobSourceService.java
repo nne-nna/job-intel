@@ -1,7 +1,6 @@
-package com.jobintel.fetcher;
+package com.jobintel.fetcher.service;
 
 import com.jobintel.fetcher.dto.JobSourceResponse;
-import org.springframework.stereotype.Service;
 
 import java.util.List;
 

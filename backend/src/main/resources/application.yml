@@ -1,0 +1,44 @@
+server:
+  port: 8081
+
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  application:
+    name: job-intel
+  datasource:
+    url: jdbc:postgresql://localhost:5433/jobs_db
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      acks: all
+      properties:
+        spring.json.add.type.headers: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+jobintel:
+  kafka:
+    topics:
+      raw-jobs: jobs.raw
+  fetch:
+    enabled: false
+    initial-delay: PT30S
+    interval: PT6H
+    arbeitnow:
+      base-url: https://www.arbeitnow.com
+      max-pages: 2
+      timeout: 10s
+      user-agent: jobintel-portfolio-project (+https://github.com/nne-nna/job-intel)

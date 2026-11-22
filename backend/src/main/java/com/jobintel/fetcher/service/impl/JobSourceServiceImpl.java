@@ -1,8 +1,8 @@
-package com.jobintel.fetcher.impl;
+package com.jobintel.fetcher.service.impl;
 
 import com.jobintel.fetcher.dto.JobSourceResponse;
 import com.jobintel.fetcher.repository.JobSourceRepository;
-import com.jobintel.fetcher.JobSourceService;
+import com.jobintel.fetcher.service.JobSourceService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

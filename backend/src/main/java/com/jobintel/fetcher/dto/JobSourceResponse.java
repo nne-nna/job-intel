@@ -1,4 +1,10 @@
 package com.jobintel.fetcher.dto;
 
-public class JobSourceResponse {
+import java.time.Instant;
+
+public record JobSourceResponse(
+        String name,
+        boolean enabled,
+        Instant lastFetchedAt,
+        String lastStatus) {
 }

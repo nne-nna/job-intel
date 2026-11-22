@@ -1,4 +1,5 @@
 package com.jobintel.fetcher.dto;
 
-public class FetchResult {
+public record FetchResult(
+        String source, int found, int published, int failed, String status) {
 }

@@ -1,4 +1,4 @@
-package com.jobintel.fetcher.service;
+package com.jobintel.fetcher.service.impl;
 
 import com.jobintel.fetcher.dto.JobSourceResponse;
 import com.jobintel.fetcher.model.JobSource;
@@ -12,28 +12,23 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-public class JobSourceServiceTest {
+class JobSourceServiceImplTest {
 
     @Mock
-    JobSourceRepository jobSourceRepository;
+    JobSourceRepository repository;
 
     @InjectMocks
-    JobSourceService jobSourceService;
+    JobSourceServiceImpl service;
 
     @Test
-    void listSources_mapsEntitiesToResponses(){
-        JobSource jobSource = mock(JobSource.class);
-        when(jobSource.getName()).thenReturn("jobicy");
-        when(jobSource.isEnabled()).thenReturn(true);
-        when(jobSource.getLastFetchedAt()).thenReturn(null);
-        when(jobSource.getLastStatus()).thenReturn("NEVER_RUN");
-        when(jobSourceRepository.findAll()).thenReturn(List.of(jobSource));
+    void listSources_mapsEntitiesToResponses() {
+        JobSource source = new JobSource(1L, "jobicy", true, null, "NEVER_RUN");
+        when(repository.findAll()).thenReturn(List.of(source));
 
-        List<JobSourceResponse> result = jobSourceService.listSources();
+        List<JobSourceResponse> result = service.listSources();
 
         assertThat(result).hasSize(1);
         assertThat(result.get(0).name()).isEqualTo("jobicy");
