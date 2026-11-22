@@ -1,4 +1,4 @@
-package com.jobintel.fetcher.messaging;
+package com.jobintel.shared.messaging;
 
 import java.time.Instant;
 import java.util.List;
